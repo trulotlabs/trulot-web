@@ -8,6 +8,7 @@ import {
   type SourcedFact,
 } from "@/lib/parcel-page-v1";
 import { extractApnFromSlug } from "@/lib/parcel-slug";
+import { getProjectForParcel } from "@/lib/development-projects";
 
 const BASE_URL = "https://trulot-web.vercel.app";
 const NULL_PUBLIC_RECORD = "Not available in public records";
@@ -210,6 +211,14 @@ export default async function ParcelPage({
       </header>
 
       <div className="mx-auto max-w-[960px] px-5 pb-16 pt-3">
+        {getProjectForParcel(apn) && (
+          <aside className="mb-4 rounded border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
+            <p className="font-semibold">Linked development project · Pilot preview</p>
+            <Link className="mt-1 inline-block underline" href={`/project/san-diego/${getProjectForParcel(apn)!.slug}`}>
+              View Monarch Hillside project profile →
+            </Link>
+          </aside>
+        )}
         <nav aria-label="Breadcrumb" className="text-[13px] text-slate-500">
           <Link href="/parcel/san-diego" className="hover:text-slate-800">San Diego parcels</Link>
           <span className="mx-1.5 text-slate-300">›</span>
