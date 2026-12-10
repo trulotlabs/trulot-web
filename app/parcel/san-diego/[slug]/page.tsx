@@ -24,6 +24,7 @@ import {
   serializePublicParcel,
 } from "@/lib/parcel-indexing";
 import { extractApnFromSlug } from "@/lib/parcel-slug";
+import { getProjectForParcel } from "@/lib/development-projects";
 import { getSanDiegoPublicIdentity } from "@/lib/san-diego-public-identity";
 import { getSanDiegoPublicZoning, sanDiegoPublicZoningSnapshotEnabled } from "@/lib/san-diego-public-zoning-snapshot";
 import { createParcelServerTiming } from "@/lib/parcel-server-timing";
@@ -501,6 +502,13 @@ export default async function ParcelPage({
       </header>
 
       <div className="mx-auto max-w-[960px] px-5 pb-16 pt-3">
+        {getProjectForParcel(apn) && (
+          <aside className="mb-4 rounded border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
+            <Link className="font-semibold underline" href="/project/san-diego/monarch-hillside">
+              View Monarch Hillside project profile →
+            </Link>
+          </aside>
+        )}
         <nav aria-label="Breadcrumb" className="text-[13px] text-slate-500">
           <Link href="/parcel/san-diego" className="hover:text-slate-800">San Diego parcels</Link>
           <span className="mx-1.5 text-slate-300">›</span>
