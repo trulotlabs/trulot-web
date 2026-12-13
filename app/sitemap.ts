@@ -8,5 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...(process.env.VERCEL_ENV === "production"
+      ? [{ url: "https://trulot.com/san-diego-adu-lot-screening" }]
+      : []),
   ];
 }
